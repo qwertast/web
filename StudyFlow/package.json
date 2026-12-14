@@ -1,0 +1,16 @@
+{
+  "name": "studyflow",
+  "version": "1.0.0",
+  "private": true,
+  "description": "StudyFlow — планировщик учебных заданий",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "format": "prettier --write server.js public"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.1"
+  }
+}

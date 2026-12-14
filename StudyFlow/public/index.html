@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>StudyFlow — учеба под контролем</title>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <section class="auth-screen" id="auth-screen">
+      <form class="auth-card" id="auth-form">
+        <a class="brand" href="#">study<span>flow</span><i>✳</i></a>
+        <p class="eyebrow">ТВОЙ УЧЕБНЫЙ ПЛАН</p>
+        <h1 id="auth-title">С возвращением</h1>
+        <p class="auth-description" id="auth-description">
+          Войди, чтобы продолжить планировать учёбу.
+        </p>
+        <div class="auth-name-fields" id="auth-name-wrap" hidden>
+          <label
+            >Фамилия<input name="surname" autocomplete="family-name"
+          /></label>
+          <label>Имя<input name="givenName" autocomplete="given-name" /></label>
+          <label
+            >Отчество<input name="patronymic" autocomplete="additional-name"
+          /></label>
+        </div>
+        <label
+          >Электронная почта<input
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+        /></label>
+        <label
+          >Пароль<input
+            name="password"
+            type="password"
+            minlength="8"
+            autocomplete="current-password"
+            required
+        /></label>
+        <p class="auth-error" id="auth-error" role="alert"></p>
+        <button class="primary auth-submit" id="auth-submit">Войти</button>
+        <button class="auth-switch" id="auth-switch" type="button">
+          Нет аккаунта? Зарегистрироваться
+        </button>
+      </form>
+    </section>
+    <div class="app">
+      <aside class="sidebar">
+        <a class="brand" href="#">study<span>flow</span><i>✳</i></a>
+        <div class="profile">
+          <div class="avatar profile-avatar" id="profile-avatar">
+            <img src="/profile-avatar.png" alt="Аватар профиля" />
+          </div>
+          <div><b>Александр</b><small>Мой учебный план</small></div>
+        </div>
+        <div class="nav-label">МЕНЮ</div>
+        <nav>
+          <button class="nav active" data-page="Главная">
+            <span><img src="/icon-home.png" alt="" /></span>Главная</button
+          ><button class="nav" data-page="Мои задания">
+            <span><img src="/icon-tasks.png" alt="" /></span>Мои задания
+            <em id="nav-count">0</em></button
+          ><button class="nav" data-page="Календарь">
+            <span><img src="/icon-calendar.png" alt="" /></span
+            >Календарь</button
+          ><button class="nav" data-page="Предметы">
+            <span><img src="/icon-subjects.png" alt="" /></span>Предметы
+          </button>
+        </nav>
+        <div class="side-bottom">
+          <div class="tip">
+            <span>✦</span
+            ><b id="motivation-text"
+              >Пусть новый день начнётся с хорошего шага.</b
+            >
+          </div>
+          <button class="nav" data-page="Настройки">
+            <span><img src="/icon-settings.png" alt="" /></span>Настройки
+          </button>
+          <div class="version">STUDYFLOW · 2026</div>
+        </div>
+      </aside>
+      <main id="main-view" data-view="home">
+        <header>
+          <div class="crumb">
+            Мой план <span>/</span> <b id="crumb">Главная</b>
+          </div>
+          <div class="header-right">
+            <div class="search" role="search">
+              <input
+                id="search"
+                placeholder="Поиск заданий..."
+                aria-label="Поиск заданий"
+              />
+              <kbd>⌘ K</kbd>
+              <button
+                id="search-submit"
+                type="button"
+                title="Найти задания"
+                aria-label="Найти задания"
+              >
+                <img src="/icon-search.png" alt="" />
+              </button>
+            </div>
+            <div class="account-menu-wrap">
+              <button
+                class="avatar small account-toggle"
+                id="account-toggle"
+                aria-label="Открыть меню профиля"
+                aria-expanded="false"
+              >
+                А
+              </button>
+              <div class="account-menu" id="account-menu" hidden>
+                <div class="account-menu-user" id="account-menu-user"></div>
+                <button type="button" id="account-settings">
+                  <img src="/icon-settings.png" alt="" /><span>Настройки</span>
+                </button>
+                <button type="button" id="logout">
+                  <img src="/logout-icon.png" alt="" /><span>Выйти</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <section class="content">
+          <div class="greeting home-only">
+            <div>
+              <div class="eyebrow" id="today-label">ПОНЕДЕЛЬНИК, 30 НОЯБРЯ</div>
+              <h1 id="page-title">Доброе утро, Александр <span>✳</span></h1>
+              <p>Вот твой учебный план на сегодня. Всё получится!</p>
+            </div>
+          </div>
+          <div class="stats home-only">
+            <article class="stat">
+              <div class="stat-head">
+                АКТИВНЫЕ ЗАДАНИЯ
+                <span class="stat-icon lilac"
+                  ><img src="/icon-fire.png" alt=""
+                /></span>
+              </div>
+              <div class="stat-num" id="active-stat">0</div>
+              <div class="stat-foot">
+                <span class="dot purple"></span>Всё под контролем
+              </div>
+            </article>
+            <article class="stat">
+              <div class="stat-head">
+                ВЫПОЛНЕНО
+                <span class="stat-icon mint"
+                  ><img src="/completed-icon.png" alt=""
+                /></span>
+              </div>
+              <div class="stat-num" id="completed-stat">0</div>
+              <div class="stat-foot">Задания, отмеченные выполненными</div>
+            </article>
+            <article class="stat">
+              <div class="stat-head">
+                БЛИЖАЙШИЙ ДЕДЛАЙН
+                <span class="stat-icon peach"
+                  ><img src="/icon-deadline.png" alt=""
+                /></span>
+              </div>
+              <div class="stat-num date-stat" id="next-deadline">—</div>
+              <div class="stat-foot" id="next-deadline-title">
+                Пока нет заданий
+              </div>
+            </article>
+          </div>
+          <div class="section-head" id="task-heading">
+            <div>
+              <h2 id="task-title">
+                В фокусе <span class="count-pill" id="task-count">0</span>
+              </h2>
+              <p id="task-subtitle">Задания, которые ждут твоего внимания</p>
+            </div>
+            <button class="text-button home-only" data-goto="Мои задания">
+              Все задания <span>→</span>
+            </button>
+            <button class="primary tasks-only" id="tasks-add">
+              ＋ Добавить задание
+            </button>
+          </div>
+          <div class="task-grid" id="task-grid"></div>
+          <section
+            class="subjects-view"
+            id="subjects-view"
+            aria-label="Учебные предметы"
+          >
+            <div class="subjects-heading">
+              <div>
+                <h2 id="subjects-title">Мои предметы</h2>
+                <p id="subjects-description">Предметы из твоих заданий</p>
+              </div>
+              <div class="subjects-actions">
+                <button class="primary" id="add-subject">
+                  ＋ Добавить предмет
+                </button>
+                <button class="text-button" id="subjects-back" hidden>
+                  ← Все предметы
+                </button>
+              </div>
+            </div>
+            <div class="subjects-grid" id="subjects-grid"></div>
+          </section>
+          <section
+            class="settings-view"
+            id="settings-view"
+            aria-label="Настройки"
+          >
+            <div class="settings-heading">
+              <h2>Настройки</h2>
+              <p>Настрой приложение под себя</p>
+            </div>
+            <div class="settings-list">
+              <article class="setting-row">
+                <div>
+                  <strong>Тёмная тема</strong>
+                  <p>Использовать тёмное оформление</p>
+                </div>
+                <label class="switch"
+                  ><input id="dark-theme-setting" type="checkbox" /><span></span
+                ></label>
+              </article>
+              <article class="setting-row">
+                <div>
+                  <strong>Подтверждать удаление</strong>
+                  <p>Спрашивать перед удалением задания</p>
+                </div>
+                <label class="switch"
+                  ><input
+                    id="confirm-delete-setting"
+                    type="checkbox" /><span></span
+                ></label>
+              </article>
+              <article class="setting-row">
+                <div>
+                  <strong>Экспорт заданий</strong>
+                  <p>Скачать список заданий в формате CSV</p>
+                </div>
+                <button class="secondary-button" id="export-tasks">
+                  Скачать CSV ↓
+                </button>
+              </article>
+            </div>
+          </section>
+          <section
+            class="calendar-view"
+            id="calendar-view"
+            aria-label="Календарь заданий"
+          >
+            <aside class="calendar-sidebar">
+              <button class="primary calendar-add" id="calendar-add">
+                ＋ Новое задание
+              </button>
+              <div class="mini-calendar">
+                <div class="mini-heading">
+                  <button id="month-prev" aria-label="Предыдущий месяц">
+                    ‹</button
+                  ><b id="month-label"></b
+                  ><button id="month-next" aria-label="Следующий месяц">
+                    ›
+                  </button>
+                </div>
+                <div class="mini-grid" id="mini-grid"></div>
+              </div>
+              <div class="calendar-upcoming">
+                <span class="eyebrow">СРОКИ НА ЭТОЙ НЕДЕЛЕ</span>
+                <div id="upcoming-list"></div>
+              </div>
+            </aside>
+            <section class="calendar-board">
+              <div class="calendar-toolbar">
+                <button class="today-button" id="calendar-today">
+                  Сегодня
+                </button>
+                <div class="calendar-navigation">
+                  <button id="week-prev" aria-label="Предыдущая неделя">
+                    ‹</button
+                  ><button id="week-next" aria-label="Следующая неделя">
+                    ›</button
+                  ><b id="week-label"></b>
+                </div>
+              </div>
+              <div class="calendar-days" id="calendar-days"></div>
+              <div class="calendar-hours" id="calendar-hours"></div>
+            </section>
+          </section>
+          <footer class="home-only">
+            Создано для больших планов <span>✳</span>
+          </footer>
+        </section>
+      </main>
+    </div>
+    <dialog id="task-dialog">
+      <form method="dialog" id="task-form">
+        <button class="close" aria-label="Закрыть">×</button
+        ><span class="eyebrow">НОВАЯ ЗАДАЧА</span>
+        <h2>Добавим в план</h2>
+        <label
+          >Название<input
+            name="title"
+            required
+            placeholder="Например, прочитать главу 4" /></label
+        ><label
+          >Предмет
+          <input type="hidden" name="subject" value="Биология" />
+          <span class="subject-picker">
+            <button
+              type="button"
+              class="subject-picker-toggle"
+              id="subject-picker-toggle"
+              aria-expanded="false"
+            >
+              Биология <span>⌄</span>
+            </button>
+            <span class="subject-picker-menu" id="subject-picker-menu" hidden>
+              <button type="button" data-subject-option="Биология">
+                Биология
+              </button>
+              <button type="button" data-subject-option="Математика">
+                Математика
+              </button>
+              <button type="button" data-subject-option="Литература">
+                Литература
+              </button>
+              <button type="button" data-subject-option="Английский">
+                Английский
+              </button>
+              <button type="button" data-subject-option="История">
+                История
+              </button>
+            </span>
+          </span>
+        </label>
+        <label>Срок выполнения<input name="due" type="date" required /></label>
+        <label>Время (необязательно)<input name="time" type="time" /></label
+        ><button class="primary submit" value="default">
+          Добавить задание →
+        </button>
+      </form>
+    </dialog>
+    <dialog id="subject-dialog">
+      <form method="dialog" id="subject-form">
+        <button class="close" aria-label="Закрыть">×</button>
+        <span class="eyebrow">МОИ ПРЕДМЕТЫ</span>
+        <h2>Добавить предмет</h2>
+        <label
+          >Название предмета<input
+            name="name"
+            maxlength="60"
+            required
+            placeholder="Например, физика"
+        /></label>
+        <p class="subject-error" id="subject-error" role="alert"></p>
+        <button class="primary submit" value="default">
+          Сохранить предмет
+        </button>
+      </form>
+    </dialog>
+    <dialog id="notes-dialog">
+      <form method="dialog" id="notes-form">
+        <button class="close" aria-label="Закрыть">×</button>
+        <span class="eyebrow">ЗАДАНИЕ</span>
+        <h2 id="notes-title">Заметка</h2>
+        <label
+          >Текст заметки<textarea
+            name="notes"
+            maxlength="2000"
+            rows="6"
+            placeholder="Добавь детали, ссылки или план выполнения..."
+          ></textarea>
+        </label>
+        <p class="subject-error" id="notes-error" role="alert"></p>
+        <button class="primary submit" value="default">
+          Сохранить заметку
+        </button>
+      </form>
+    </dialog>
+    <script src="/app.js"></script>
+  </body>
+</html>
